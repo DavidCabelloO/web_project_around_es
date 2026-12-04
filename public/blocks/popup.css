@@ -41,7 +41,9 @@
 }
 
 /*add disabled mode button*/
-.popup__button:disabled {
+/* hice un "clon"  del button disabled para no romper la constante*/
+.popup__button:disabled,
+.popup__button_disabled {
   background: white;
   border: 1px solid rgba(0, 0, 0, 0.2);
   color: rgba(0, 0, 0, 0.2);
