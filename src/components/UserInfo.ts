@@ -1,18 +1,32 @@
-interface UserNameAndJob {
+import type { FormValues } from "../types/types.js";
+
+interface UserInfoSelectors {
   userName: string;
-  userJob: string;
+  userDescription: string;
 }
 
 export class UserInfo {
-  private userName: string;
-  private userJob: string;
+  private nameElement: HTMLElement;
+  private descriptionElement: HTMLElement;
 
-  constructor({ userName, userJob }: UserNameAndJob) {
-    this.userName = userName;
-    this.userJob = userJob;
+  constructor({ userName, userDescription }: UserInfoSelectors) {
+    this.nameElement = document.querySelector(`.${userName}`) as HTMLElement;
+    this.descriptionElement = document.querySelector(
+      `.${userDescription}`,
+    ) as HTMLElement;
   }
 
-  public getUserInfo(): void {}
+  // devuelve un objeto tipado con información sobre el usuario.
+  public getUserInfo(): FormValues {
+    return {
+      name: this.nameElement.textContent ?? "",
+      description: this.descriptionElement.textContent ?? "",
+    };
+  }
 
-  public setUserInfo(): void {}
+  // consigue la información de usuario de los inputs del popup y actualiza el main
+  public setUserInfo({ name, description }: FormValues): void {
+    this.nameElement.textContent = name;
+    this.descriptionElement.textContent = description;
+  }
 }

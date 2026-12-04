@@ -17,11 +17,8 @@ export const imagePopup = document.querySelector("#image-popup");
 export const imagePopupCloseBtn = imagePopup.querySelector(".popup__close");
 export const imagePopupTitle = imagePopup.querySelector(".popup__caption"); // texto pequeño de subindice
 export const imagePopupDisplay = imagePopup.querySelector(".popup__image");
+// ## Profile
+export const profileInfo = document.querySelector(".profile__info");
+export const profileName = profileInfo.querySelector(".profile__title");
+export const profileDescription = profileInfo.querySelector(".profile__description");
 // ## Profile edition
-export const popupModal = document.querySelector("#edit-popup");
-export const profileCloseEditBtn = popupModal.querySelector(".popup__close");
-export const profileName = profileSelect.querySelector(".profile__title");
-export const profileDescription = profileSelect.querySelector(".profile__description");
-export const formElement = popupModal.querySelector("#edit-profile-form"); //formulario de edición de perfil
-export const nameInput = formElement.querySelector(".popup__input_type_name");
-export const jobInput = formElement.querySelector(".popup__input_type_description");

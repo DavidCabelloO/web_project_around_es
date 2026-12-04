@@ -1,4 +1,4 @@
-export type RendererFunction<T> = (item: T) => void;
+type RendererFunction<T> = (item: T) => void;
 
 export class Section<T> {
   private renderedItems: T[];
@@ -21,6 +21,6 @@ export class Section<T> {
   }
 
   addItem(element: HTMLElement): void {
-    this.container.append(element);
+    this.container.prepend(element);
   }
 }

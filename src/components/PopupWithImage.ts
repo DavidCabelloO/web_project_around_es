@@ -11,12 +11,11 @@ export class PopupWithImage extends Popup {
   }
 
   public open(): void {
-    const popupElement = super.getElement();
-    const imgPopupElement = popupElement.querySelector(
+    const imgPopupElement = this.element.querySelector(
       ".popup__image",
     ) as HTMLImageElement;
     imgPopupElement.src = this.src;
-    const imgNamePopupElement = popupElement.querySelector(
+    const imgNamePopupElement = this.element.querySelector(
       ".popup__caption",
     ) as HTMLElement;
     imgNamePopupElement.textContent = this.img;

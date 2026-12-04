@@ -1,5 +1,5 @@
 import type { CardData } from "../types/types.js";
-export type HandleCardClick = () => void;
+type HandleCardClick = () => void;
 
 export class Card {
   private name: string;

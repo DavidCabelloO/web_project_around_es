@@ -8,10 +8,9 @@ export class PopupWithImage extends Popup {
         this.src = link;
     }
     open() {
-        const popupElement = super.getElement();
-        const imgPopupElement = popupElement.querySelector(".popup__image");
+        const imgPopupElement = this.element.querySelector(".popup__image");
         imgPopupElement.src = this.src;
-        const imgNamePopupElement = popupElement.querySelector(".popup__caption");
+        const imgNamePopupElement = this.element.querySelector(".popup__caption");
         imgNamePopupElement.textContent = this.img;
         super.open();
     }

@@ -8,5 +8,9 @@ export interface FormConfig {
   submitButtonSelector: string;
   inactiveButtonClass: string;
   inputErrorClass: string;
-  errorClass: string;
+  errorMessageClass: string;
+}
+
+export interface FormValues {
+  [key: string]: string;
 }
