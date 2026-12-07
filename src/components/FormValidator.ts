@@ -10,7 +10,6 @@ export class FormValidator {
   private inactiveButtonClass: string;
   private inputErrorClass: string;
   private errorMessageClass: string;
-  private selector: string;
   private form: HTMLFormElement;
   private inputList!: NodeListOf<HTMLInputElement>;
   private submitButton: HTMLButtonElement;
@@ -23,15 +22,14 @@ export class FormValidator {
       inputErrorClass,
       errorMessageClass,
     }: FormConfig,
-    selector: string,
+    form: HTMLFormElement,
   ) {
     this.inputSelector = inputSelector;
     this.submitButtonSelector = submitButtonSelector;
     this.inactiveButtonClass = inactiveButtonClass;
     this.inputErrorClass = inputErrorClass;
     this.errorMessageClass = errorMessageClass;
-    this.selector = selector;
-    this.form = document.querySelector(this.selector) as HTMLFormElement;
+    this.form = form as HTMLFormElement;
     this.inputList = this.form.querySelectorAll(
       this.inputSelector,
     ) as NodeListOf<HTMLInputElement>;

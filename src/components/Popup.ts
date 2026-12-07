@@ -1,3 +1,4 @@
+import type { CardData } from "../types/types.js";
 export class Popup {
   protected selector: string;
   protected element!: HTMLElement;
@@ -6,7 +7,7 @@ export class Popup {
     this.element = document.querySelector(this.selector) as HTMLElement;
   }
 
-  public open(): void {
+  public open(data?: CardData): void {
     this.element.classList.add("popup_is-opened");
     document.addEventListener("keydown", this.handleEscClose);
   }

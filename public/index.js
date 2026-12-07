@@ -9,12 +9,13 @@ import { FormValidator } from "./components/FormValidator.js";
 import { initialCardsList } from "./types/utils/InitialCards.js";
 // ## import constants
 import { defaultFormConfig } from "./types/utils/constants.js";
+import { profileEditionForm, cardAddForm } from "./types/utils/DOMConstants.js";
 // # Functions
+const imagePopup = new PopupWithImage("#image-popup");
+imagePopup.setEventListeners();
 function createCard(item) {
     const card = new Card(item, "#card__template", () => {
-        const cardPopup = new PopupWithImage("#image-popup", item);
-        cardPopup.open();
-        cardPopup.setEventListeners();
+        imagePopup.open(item);
     });
     return card.generateCard();
 }
@@ -31,7 +32,7 @@ initialCardsListHTML.renderItems();
 // # initialize edit user info
 const editProfileBtn = document.querySelector(".profile__edit-button");
 // initialize editprofile form validator
-const editProfileFormValidator = new FormValidator(defaultFormConfig, "#edit-profile-form");
+const editProfileFormValidator = new FormValidator(defaultFormConfig, profileEditionForm);
 editProfileFormValidator.enableValidation();
 // ## crear objeto de datos de ususario y edición de perfil
 const userInfo = new UserInfo({
@@ -57,7 +58,7 @@ const addCardForm = new PopupWithForm("#new-card-popup", (values) => {
 });
 addCardForm.setEventListeners();
 // initialize new card form validator
-const addCardFormValidator = new FormValidator(defaultFormConfig, "#new-card-form");
+const addCardFormValidator = new FormValidator(defaultFormConfig, cardAddForm);
 addCardFormValidator.enableValidation();
 // botón invocar popup formulario para hacer una nueva tarjeta
 addNewCardBtn.addEventListener("click", () => {

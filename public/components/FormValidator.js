@@ -4,18 +4,16 @@ export class FormValidator {
     inactiveButtonClass;
     inputErrorClass;
     errorMessageClass;
-    selector;
     form;
     inputList;
     submitButton;
-    constructor({ inputSelector, submitButtonSelector, inactiveButtonClass, inputErrorClass, errorMessageClass, }, selector) {
+    constructor({ inputSelector, submitButtonSelector, inactiveButtonClass, inputErrorClass, errorMessageClass, }, form) {
         this.inputSelector = inputSelector;
         this.submitButtonSelector = submitButtonSelector;
         this.inactiveButtonClass = inactiveButtonClass;
         this.inputErrorClass = inputErrorClass;
         this.errorMessageClass = errorMessageClass;
-        this.selector = selector;
-        this.form = document.querySelector(this.selector);
+        this.form = form;
         this.inputList = this.form.querySelectorAll(this.inputSelector);
         this.submitButton = this.form.querySelector(this.submitButtonSelector);
     }

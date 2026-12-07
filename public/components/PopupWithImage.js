@@ -1,17 +1,16 @@
 import { Popup } from "./Popup.js";
 export class PopupWithImage extends Popup {
-    img;
-    src;
-    constructor(selector, { name, link }) {
+    imageElement;
+    captionElement;
+    constructor(selector) {
         super(selector);
-        this.img = name;
-        this.src = link;
+        this.imageElement = this.element.querySelector(".popup__image");
+        this.captionElement = this.element.querySelector(".popup__caption");
     }
-    open() {
-        const imgPopupElement = this.element.querySelector(".popup__image");
-        imgPopupElement.src = this.src;
-        const imgNamePopupElement = this.element.querySelector(".popup__caption");
-        imgNamePopupElement.textContent = this.img;
+    open({ name, link }) {
+        this.imageElement.src = link;
+        this.imageElement.alt = name;
+        this.captionElement.textContent = name;
         super.open();
     }
 }

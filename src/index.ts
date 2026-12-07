@@ -12,13 +12,15 @@ import { initialCardsList } from "./types/utils/InitialCards.js";
 
 // ## import constants
 import { defaultFormConfig } from "./types/utils/constants.js";
+import { profileEditionForm, cardAddForm } from "./types/utils/DOMConstants.js";
 
 // # Functions
+const imagePopup = new PopupWithImage("#image-popup");
+imagePopup.setEventListeners();
+
 function createCard(item: CardData): HTMLElement {
   const card = new Card(item, "#card__template", () => {
-    const cardPopup = new PopupWithImage("#image-popup", item);
-    cardPopup.open();
-    cardPopup.setEventListeners();
+    imagePopup.open(item);
   });
   return card.generateCard();
 }
@@ -47,7 +49,7 @@ const editProfileBtn = document.querySelector(
 // initialize editprofile form validator
 const editProfileFormValidator = new FormValidator(
   defaultFormConfig,
-  "#edit-profile-form",
+  profileEditionForm,
 );
 editProfileFormValidator.enableValidation();
 
@@ -82,10 +84,7 @@ const addCardForm = new PopupWithForm("#new-card-popup", (values) => {
 addCardForm.setEventListeners();
 
 // initialize new card form validator
-const addCardFormValidator = new FormValidator(
-  defaultFormConfig,
-  "#new-card-form",
-);
+const addCardFormValidator = new FormValidator(defaultFormConfig, cardAddForm);
 addCardFormValidator.enableValidation();
 
 // botón invocar popup formulario para hacer una nueva tarjeta

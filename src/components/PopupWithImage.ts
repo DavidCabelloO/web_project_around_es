@@ -2,23 +2,22 @@ import { Popup } from "./Popup.js";
 import type { CardData } from "../types/types.js";
 
 export class PopupWithImage extends Popup {
-  private img: string;
-  private src: string;
-  constructor(selector: string, { name, link }: CardData) {
+  private imageElement: HTMLImageElement;
+  private captionElement: HTMLElement;
+  constructor(selector: string) {
     super(selector);
-    this.img = name;
-    this.src = link;
-  }
-
-  public open(): void {
-    const imgPopupElement = this.element.querySelector(
+    this.imageElement = this.element.querySelector(
       ".popup__image",
     ) as HTMLImageElement;
-    imgPopupElement.src = this.src;
-    const imgNamePopupElement = this.element.querySelector(
+    this.captionElement = this.element.querySelector(
       ".popup__caption",
     ) as HTMLElement;
-    imgNamePopupElement.textContent = this.img;
+  }
+
+  public open({ name, link }: CardData): void {
+    this.imageElement.src = link;
+    this.imageElement.alt = name;
+    this.captionElement.textContent = name;
     super.open();
   }
 }
